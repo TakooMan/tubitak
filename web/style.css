@@ -1,0 +1,83 @@
+/* Karbon Tırmanışı — tek dosya stilleri. Tüm ölçüler iç tuval pikseline (u) bağlıdır. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: #05070d; color: #f4f4f0; overflow: hidden;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: ui-monospace, "Cascadia Mono", "Consolas", "Courier New", monospace;
+  overscroll-behavior: none;
+}
+body {
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(63,111,181,.20), transparent 42%),
+    radial-gradient(circle at 82% 85%, rgba(42,127,158,.18), transparent 46%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 2px, transparent 2px 4px);
+  display: flex; align-items: center; justify-content: center;
+  touch-action: none;
+}
+#viewport { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#stage {
+  --s: 3;
+  --u: calc(var(--s) * 1px);
+  position: relative;
+  width: calc(384 * var(--u));
+  height: calc(216 * var(--u));
+  flex: none;
+  background: #0d1321;
+  overflow: hidden;
+  box-shadow: 0 0 0 calc(2 * var(--u)) #1d2b53, 0 0 0 calc(4 * var(--u)) #3b3f5c, 0 0 calc(26 * var(--u)) rgba(0,0,0,.65);
+  outline: none;
+}
+#screen {
+  display: block; width: 100%; height: 100%;
+  image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated;
+  -ms-interpolation-mode: nearest-neighbor;
+  touch-action: none;
+}
+/* Hafif CRT tarama çizgisi + vinyet; ayarlardan kapatılabilir. */
+#crt {
+  position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  background:
+    repeating-linear-gradient(0deg, rgba(5,7,13,.16) 0, rgba(5,7,13,.16) calc(var(--u) * .5), transparent calc(var(--u) * .5), transparent var(--u)),
+    radial-gradient(ellipse at center, transparent 58%, rgba(5,7,13,.34) 100%);
+  mix-blend-mode: multiply;
+  opacity: .9;
+}
+#stage.crt-off #crt { display: none; }
+#overlay { position: absolute; inset: 0; z-index: 10; pointer-events: none; font-size: calc(7 * var(--u)); line-height: 1.25; }
+#overlay > * { pointer-events: auto; }
+
+/* Oyun içi konsol (T tuşu): ekle 100 → 100 yaprak. */
+.kt-console {
+  display: none;
+  position: absolute;
+  left: calc(24 * var(--u)); right: calc(24 * var(--u)); bottom: calc(24 * var(--u));
+  background: rgba(13,19,33,.96);
+  border: calc(1 * var(--u)) solid #ffc857;
+  box-shadow: 0 0 0 calc(1 * var(--u)) #0d1321;
+  padding: calc(3 * var(--u)) calc(5 * var(--u)) calc(4 * var(--u));
+  color: #f4f4f0;
+  font-family: inherit;
+  font-size: calc(6 * var(--u));
+  line-height: 1.35;
+  text-align: left;
+  touch-action: auto;
+  -webkit-user-select: text; user-select: text;
+}
+.kt-console-title { color: #ffc857; letter-spacing: .3px; }
+.kt-console-input {
+  display: block; width: 100%; margin: calc(2 * var(--u)) 0 0;
+  padding: calc(1 * var(--u)) calc(2 * var(--u));
+  background: #1d2b53; border: calc(1 * var(--u)) solid #5fc4d8; color: #c5ee8a;
+  font: inherit; font-size: calc(7 * var(--u)); outline: none; border-radius: 0;
+  -webkit-user-select: text; user-select: text;
+}
+.kt-console-msg { min-height: 1.3em; margin-top: calc(2 * var(--u)); color: #a9b4c2; }
+.kt-console-msg.ok { color: #c5ee8a; }
+.kt-console-msg.err { color: #f08a24; }
+
+#rotate-hint { display: none; position: fixed; left: 0; right: 0; bottom: 6px; text-align: center; color: #a9b4c2; font-size: 12px; letter-spacing: .3px; pointer-events: none; z-index: 30; }
+@media (max-width: 620px) and (orientation: portrait) {
+  #rotate-hint { display: block; }
+}
